@@ -1,20 +1,19 @@
 import type { CurrentWeather, SavedLocation, Units } from '../types/weather';
 
-
 export function createLocationId(latitude: number, longitude: number, units: Units): string {
   return `${latitude}_${longitude}_${units}`;
 }
 
-export function formatTemperature(tempC: number, units: Units): string{
-    if (units === 'metric') {
-  return `${Math.round(tempC)}°C`;
-}
-const tempF = Math.round((tempC * 9) / 5 + 32);
-return `${tempF}°F`;
+export function formatTemperature(tempC: number, units: Units): string {
+  if (units === 'metric') {
+    return `${Math.round(tempC)}°C`;
+  }
+  const tempF = Math.round((tempC * 9) / 5 + 32);
+  return `${tempF}°F`;
 }
 
-export function removeLocation (list: SavedLocation[], id: string): SavedLocation[]{
-    return list.filter((item) => item.id !== id);
+export function removeLocation(list: SavedLocation[], id: string): SavedLocation[] {
+  return list.filter((item) => item.id !== id);
 }
 
 export function addOrReplaceLocation(
@@ -54,8 +53,10 @@ export function setLocationSuccess(
   );
 }
 
-export function setLocationError(list: SavedLocation[], id: string, error: string): SavedLocation[] {
-  return list.map((item) =>
-    item.id === id ? { ...item, status: 'error', error } : item,
-  );
+export function setLocationError(
+  list: SavedLocation[],
+  id: string,
+  error: string,
+): SavedLocation[] {
+  return list.map((item) => (item.id === id ? { ...item, status: 'error', error } : item));
 }
