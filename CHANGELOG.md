@@ -21,3 +21,11 @@
 - **Decision & justification:** Declined by student — выбраны Вариант А (поведение пользователя + юнит-тесты хелперов/хука) и Вариант 1 (встроенные моки Vitest), но однострочное обоснование своими словами пока не дано (Justification still owed).
 - **Concepts explained:** Разница между проверкой пользовательского интерфейса по ролям (`getByRole`) и проверкой внутренних деталей реализации; изоляция сетевых запросов через моки.
 - **TODO:** Написать тесты для `locationHelpers`, `useLocalStorage`, `weatherApi` и `App`, проверить покрытие (`pnpm coverage` >= 80%).
+
+## 2026-12-15 — Завершение тестов, проверка покрытия и подготовка к деплою
+
+- **Did:** Написаны юнит- и интеграционные тесты (`locationHelpers.test.ts`, `useLocalStorage.test.ts`, `weatherApi.test.ts`, `App.test.tsx`), достигнуто покрытие 92.53% statements / 94.95% lines, исправлен эндпоинт геокодинга Open-Meteo.
+- **Options considered:** Покрытие тестами поведения пользователя (RTL + userEvent) с моками `fetch` и модуля `weatherApi` (`docs/README.md` → _Testing strategy_).
+- **Decision & justification:** Использованы встроенные моки Vitest (`vi.spyOn` / `vi.mock`) и однопоточный запуск Vitest (`--no-file-parallelism`) для стабильной работы `jsdom` в Node 24.
+- **Concepts explained:** Мокирование асинхронных сетевых запросов, проверка состояний загрузки/ошибки по ARIA-ролям и тестирование `ErrorBoundary`.
+- **TODO:** Запушить ветку `functional-components_rostn`, задеплоить приложение и открыть Pull Request в `functional-components`.

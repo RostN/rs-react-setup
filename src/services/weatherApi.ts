@@ -20,7 +20,7 @@ export async function fetchWeatherByCoords(
   longitude: number,
   signal?: AbortSignal,
 ) {
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
+  const url = `https://geocoding-api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
 
   const response = await fetch(url, { signal });
   if (!response.ok) {
