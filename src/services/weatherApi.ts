@@ -41,7 +41,7 @@ export async function fetchWeatherByCity(
   units: Units,
   signal?: AbortSignal,
 ): Promise<CurrentWeather> {
-  const geoUrl = `https://open-meteo.com?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
+  const geoUrl = `https://geocoding-api.open-meteo.com?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
   const response = await fetch(geoUrl, { signal });
   if (!response.ok) {
     throw new Error('Failed to search city');
