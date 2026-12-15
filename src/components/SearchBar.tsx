@@ -10,14 +10,21 @@ interface SearchBarProps {
   onSubmit: (city: string, units: Units) => void;
 }
 
-export function SearchBar({ city, units, isLoading, onCityChange, onUnitsChange, onSubmit }: SearchBarProps) {
-    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-  event.preventDefault();
-  const trimmed = city.trim();
-  if (trimmed) {
-    onSubmit(trimmed, units);
-  }
-};
+export function SearchBar({
+  city,
+  units,
+  isLoading,
+  onCityChange,
+  onUnitsChange,
+  onSubmit,
+}: SearchBarProps) {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmed = city.trim();
+    if (trimmed) {
+      onSubmit(trimmed, units);
+    }
+  };
   return (
     <form onSubmit={handleSubmit}>
       <label htmlFor="city-input">City</label>
@@ -44,5 +51,4 @@ export function SearchBar({ city, units, isLoading, onCityChange, onUnitsChange,
       </button>
     </form>
   );
-
 }
