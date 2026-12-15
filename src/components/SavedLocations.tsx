@@ -20,7 +20,7 @@ export function SavedLocations({ locations, onRefetch, onRemove }: SavedLocation
           {location.weather && (
             <span> — {formatTemperature(location.weather.tempC, location.units)}</span>
           )}
-          {location.status === 'loading' && <span role="status"> Updating...</span>}
+          {location.status === 'loading' && <output> Updating...</output>}
           {location.status === 'error' && location.error && (
             <span role="alert"> {location.error}</span>
           )}

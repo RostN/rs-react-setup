@@ -40,7 +40,10 @@ export function WeatherDashboard() {
   const [shouldCrash, setShouldCrash] = useState(false);
 
   const savedLocationsRef = useRef(savedLocations);
-  savedLocationsRef.current = savedLocations;
+
+  useEffect(() => {
+    savedLocationsRef.current = savedLocations;
+  }, [savedLocations]);
 
   if (shouldCrash) {
     throw new Error('Test crash triggered');
@@ -49,8 +52,6 @@ export function WeatherDashboard() {
     if (!searchRequest) return;
 
     const controller = new AbortController();
-    setIsLoading(true);
-    setError(null);
 
     fetchWeatherByCity(searchRequest.city, searchRequest.units, controller.signal)
       .then((result) => {
@@ -105,9 +106,11 @@ export function WeatherDashboard() {
         isLoading={isLoading}
         onCityChange={setCity}
         onUnitsChange={setUnits}
-        onSubmit={(submittedCity, submittedUnits) =>
-          setSearchRequest({ city: submittedCity, units: submittedUnits, id: Date.now() })
-        }
+        onSubmit={(submittedCity, submittedUnits) => {
+          setIsLoading(true);
+          setError(null);
+          setSearchRequest({ city: submittedCity, units: submittedUnits, id: Date.now() });
+        }}
       />
       <WeatherCard
         weather={weather}

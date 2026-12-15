@@ -10,7 +10,7 @@ interface WeatherCardProps {
 
 export function WeatherCard({ weather, isLoading, error, onSave }: WeatherCardProps) {
   if (isLoading) {
-    return <p role="status">Loading weather...</p>;
+    return <output>Loading weather...</output>;
   }
 
   if (error) {

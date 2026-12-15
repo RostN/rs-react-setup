@@ -3,7 +3,7 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
   const [value, setValue] = useState<T>(() => {
     try {
       const saved = window.localStorage.getItem(key);
-      return saved !== null ? (JSON.parse(saved) as T) : initialValue;
+      return saved === null ? initialValue : (JSON.parse(saved) as T);
     } catch {
       return initialValue;
     }
