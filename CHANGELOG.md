@@ -13,3 +13,11 @@
 - **Decision & justification:** Declined by student — выбран верхнеуровневый вариант (Вариант 1), но однострочное обоснование своими словами пока не дано (Justification still owed).
 - **Concepts explained:** Почему Error Boundary пишется как классовый компонент (хуки не перехватывают ошибки рендера) и как работает `getDerivedStateFromError` + `componentDidCatch`.
 - **TODO:** Создать `src/components/ErrorBoundary.tsx` и тестовую кнопку для демонстрации перехвата ошибки.
+
+## 2026-12-15 — Стратегия тестирования (Vitest + RTL)
+
+- **Did:** Определены подходы к покрытию тестами компонентов, хука и чистых хелперов.
+- **Options considered:** Тестирование поведения пользователя (RTL + userEvent) и чистых функций vs тестирование деталей реализации; встроенные моки Vitest (`vi.spyOn` / `vi.mock`) vs библиотека MSW (`docs/README.md` → _Testing strategy_).
+- **Decision & justification:** Declined by student — выбраны Вариант А (поведение пользователя + юнит-тесты хелперов/хука) и Вариант 1 (встроенные моки Vitest), но однострочное обоснование своими словами пока не дано (Justification still owed).
+- **Concepts explained:** Разница между проверкой пользовательского интерфейса по ролям (`getByRole`) и проверкой внутренних деталей реализации; изоляция сетевых запросов через моки.
+- **TODO:** Написать тесты для `locationHelpers`, `useLocalStorage`, `weatherApi` и `App`, проверить покрытие (`pnpm coverage` >= 80%).
