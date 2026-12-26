@@ -19,7 +19,7 @@ export function loadCartFromStorage(): CartItem[] {
         item !== null &&
         typeof (item as CartItem).productId === 'number' &&
         typeof (item as CartItem).quantity === 'number' &&
-        (item as CartItem).quantity > 0
+        (item as CartItem).quantity > 0,
     );
   } catch {
     return [];
@@ -74,12 +74,7 @@ const cartSlice = createSlice({
   },
 });
 
-export const {
-  addToCart,
-  removeFromCart,
-  incrementQuantity,
-  decrementQuantity,
-  setCartItems,
-} = cartSlice.actions;
+export const { addToCart, removeFromCart, incrementQuantity, decrementQuantity, setCartItems } =
+  cartSlice.actions;
 
 export default cartSlice.reducer;

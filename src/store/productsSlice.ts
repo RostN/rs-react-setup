@@ -13,17 +13,14 @@ const initialState: ProductsState = {
   error: null,
 };
 
-export const fetchProducts = createAsyncThunk<Product[]>(
-  'products/fetchProducts',
-  async () => {
-    const response = await fetch('https://fakestoreapi.com'+'/products');
-    if (!response.ok) {
-      throw new Error(`Failed to fetch products: ${response.status}`);
-    }
-    const data: Product[] = await response.json();
-    return data;
+export const fetchProducts = createAsyncThunk<Product[]>('products/fetchProducts', async () => {
+  const response = await fetch('https://fakestoreapi.com/products');
+  if (!response.ok) {
+    throw new Error(`Failed to fetch products: ${response.status}`);
   }
-);
+  const data: Product[] = await response.json();
+  return data;
+});
 
 const productsSlice = createSlice({
   name: 'products',
