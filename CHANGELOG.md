@@ -1,4 +1,5 @@
 # Decision log — Mini-shop (Task 3)
+
 ## Session 1 — Architectural Decisions
 
 - **State Management:** Chose **Redux Toolkit** over Zustand because its structured slice-based architecture feels clearer and more predictable (and pairs naturally with RTK Query in Task 4).
