@@ -29,3 +29,9 @@
 - **Decision & justification:**
   - Chose the two-route layout (`/` and `/cart`) with a shared header because it is the simplest structure to navigate and verify cart persistence.
   - Chose mocking via `page.route` for E2E tests because the external API might be unavailable or unreliable during test runs.
+
+## 2026-12-26 — Unit & E2E Tests
+
+- **Did:** Added Vitest + React Testing Library unit/integration tests for Redux store, selectors, `localStorage` persistence, `ThemeContext`, and UI flows, plus Playwright E2E specs with mocked FakeStore API routes.
+- **Options considered:** Unit-testing reducers/selectors directly + RTL component integration tests; Playwright specs with mocked `page.route` responses (`docs/README.md`).
+- **Decision & justification:** Covered store logic, derived selectors, persistence edge cases, and full user journeys (add to cart, quantity updates, navigation/reload persistence, theme toggle).
