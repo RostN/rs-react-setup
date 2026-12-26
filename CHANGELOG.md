@@ -21,3 +21,11 @@
 - **Did:** Decided on the mechanism for syncing cart state to `localStorage`.
 - **Options considered:** `store.subscribe()` at the Redux store level vs a custom hook / `useEffect` in React components (`docs/state-management.md`).
 - **Decision & justification:** Chose `store.subscribe()` because keeping persistence logic directly at the store level is easier to understand and works independently of the UI tree.
+
+## 2026-12-26 — Routing & E2E Network Strategy
+
+- **Did:** Planned page layout, navigation structure, and Playwright network handling strategy.
+- **Options considered:** Two-route layout (`/` Catalog + `/cart` Cart) vs single-page view (`docs/router.md`); mocking API responses via `page.route` vs hitting live FakeStore API in Playwright (`docs/README.md`).
+- **Decision & justification:**
+  - Chose the two-route layout (`/` and `/cart`) with a shared header because it is the simplest structure to navigate and verify cart persistence.
+  - Chose mocking via `page.route` for E2E tests because the external API might be unavailable or unreliable during test runs.
