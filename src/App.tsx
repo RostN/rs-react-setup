@@ -7,7 +7,7 @@
  * record each decision in CHANGELOG.md.
  */
 import { useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { HashRouter, Navigate, Route, Routes } from 'react-router';
 import { Header } from './components/Header';
 import { ThemeProvider } from './context/ThemeContext';
 import { CartPage } from './pages/CartPage';
@@ -43,9 +43,9 @@ export function AppContent() {
 export function App() {
   return (
     <ThemeProvider>
-      <BrowserRouter>
+      <HashRouter>
         <AppContent />
-      </BrowserRouter>
+      </HashRouter>
     </ThemeProvider>
   );
 }
